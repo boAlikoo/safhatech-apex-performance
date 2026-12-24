@@ -79,9 +79,9 @@ See the [Customization Guide](./CUSTOMIZATION_GUIDE.md) for editing each file.
 
 ## Deployment
 
-The project is a static Vite site that runs on its own. Its source is in the public repository https://github.com/boAlikoo/safhatech-apex-performance (branch `main`), whose root is this `Source-Code` folder. **It has not been deployed.**
+The project is a static Vite site that runs on its own. Its source is in the public repository https://github.com/boAlikoo/safhatech-apex-performance (branch `main`), whose root is this `Source-Code` folder. It is deployed on Vercel at https://safhatech-apex-performance.vercel.app/.
 
-1. Import that repository into Vercel, or another static host.
+1. To deploy a copy, import that repository into Vercel or another static host.
 2. On Vercel (or any static host), use the Vite preset with:
    - install command `npm ci`;
    - build command `npm run build`;
