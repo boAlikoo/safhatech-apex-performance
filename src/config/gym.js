@@ -14,7 +14,7 @@ export const gym = {
   hero: { file: 'hero.webp', alt: 'Black performance coupe with glowing red tail lights inside a dark hangar' },
   contacts: { whatsapp: '', phone: '', instagram: '', directions: 'https://www.google.com/maps/search/?api=1&query=Sin+El+Fil%2C+Lebanon' },
   inquiry: 'Hello APEX, I’d like to book a consultation for my car.',
-  membership: null, // Gym field from the master; not used here.
+  membership: { monthlyPrice: null, currency: 'USD' }, // Master field; a null price keeps it hidden (not shown by this design).
   sectionTitles: { facilities: 'Services', gallery: 'Featured builds' },
   // `approach` and `highlights` are optional additions; the other flags come from the master.
   sections: { facilities: true, schedule: false, offers: false, gallery: true, approach: true, highlights: true },
