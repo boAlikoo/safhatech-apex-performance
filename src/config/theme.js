@@ -14,4 +14,7 @@ export const theme = {
   green: '#3DDC84', // open-now dot
   display: '"Big Shoulders Display", "Arial Narrow", sans-serif',
   body: '"Archivo", system-ui, sans-serif',
+  // Arabic fonts, used when the page is in Arabic.
+  'display-ar': '"Alexandria", "Big Shoulders Display", sans-serif',
+  'body-ar': '"IBM Plex Sans Arabic", "Archivo", system-ui, sans-serif',
 };

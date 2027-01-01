@@ -17,7 +17,24 @@ The data files keep the Business Website master's names (`gym`, `facilities`, `g
 | `src/assets/images/` | Local photos, referenced by file name |
 | `public/favicon.svg`, `index.html` | Favicon, page title, description, share tags and font imports |
 
-The layout lives in `src/App.jsx`, `src/components/` and `src/index.css`. Routine changes only need the files in the table, except for the design headings listed in section 9.
+The layout lives in `src/App.jsx`, `src/components/` and `src/index.css`. Routine changes only need the files in the table, plus the design headings in the locale files listed in section 9.
+
+## Languages (English and Arabic)
+
+The site is bilingual, with a right-to-left Arabic layout. Every visible text value is an object with both languages:
+
+```js
+title: { en: 'Example title', ar: 'عنوان المثال' },
+```
+
+**The examples below show only the English text to keep them short.** Wherever an example shows `'…'` for a text field (names, titles, descriptions, labels, alt text, inquiry messages), write `{ en: '…', ar: '…' }`. IDs, file names, prices, dates, times and colours stay plain values. The tests fail if either language is missing.
+
+- `languages: { default: 'en', switcher: true }` in `src/config/gym.js` sets the first-visit language and shows or hides the EN / AR button.
+- The visitor's choice is saved in the browser under `safhatech:apex-performance:preferences`.
+- Interface text (menu, buttons, headings, labels) is in `src/locales/en.json` and `src/locales/ar.json`. Both files must have the same keys. Keep placeholders such as `{name}` in both.
+- Arabic uses Alexandria (headings) and IBM Plex Sans Arabic (body), set as `display-ar` and `body-ar` in `src/config/theme.js`. Letter spacing is turned off in Arabic because it breaks joined letters.
+- Dates and times use Latin digits in both languages. Arabic prices display as `$45`.
+- Outlined headline text (the hero’s first line, the ticker and the footer name) uses a solid muted fill in Arabic, because an outline draws seams where Arabic letters join.
 
 ## 1. Identity and hero
 
@@ -59,7 +76,7 @@ Colours live in `src/config/theme.js`. The key names come from the master, and `
 | `green` | `#3DDC84` | Open-now dot |
 
 - Keep red for accents. Large red areas make the page feel cheap and tire the eye.
-- Fonts are Big Shoulders Display (headings) and Archivo (body). If you change `display` or `body`, update the Google Fonts link in `index.html` to match.
+- Fonts are Big Shoulders Display (headings) and Archivo (body). Arabic uses Alexandria (headings) and IBM Plex Sans Arabic (body) (`display-ar`, `body-ar`). If you change `display` or `body`, update the Google Fonts link in `index.html` to match.
 
 ## 3. Services
 
@@ -158,9 +175,9 @@ For a real client:
 
 The footer sentence "APEX is a fictional studio." appears only while `demo` is `true`.
 
-## 9. Design headings in `App.jsx`
+## 9. Design headings in the locale files
 
-These short headings are part of the design and are written directly in `src/App.jsx`. Change them there when the brand changes:
+These short lines are part of the design. Their English and Arabic text is in `src/locales/en.json` and `src/locales/ar.json` (they are also editable in the Customization Studio under Interface text). Change both files when the brand changes:
 
 - About: "Every car has *more* to give." (the `<em>` word is shown in red).
 - The hero eyebrow "Performance · Customization · Detailing" (the location after it comes from `gym.js`).

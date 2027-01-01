@@ -29,7 +29,7 @@ ol, ul { list-style: none; margin: 0; padding: 0; }
 .shell { width: min(100% - 2rem, 80rem); margin-inline: auto; }
 .section { padding-block: clamp(5rem, 10vw, 8.5rem); }
 .subdued { color: var(--gym-muted); }
-.skip-link { position: fixed; z-index: 60; top: .6rem; left: .6rem; padding: .65rem 1rem; background: var(--gym-white); color: var(--gym-carbon); transform: translateY(-160%); }
+.skip-link { position: fixed; z-index: 60; top: .6rem; inset-inline-start: .6rem; padding: .65rem 1rem; background: var(--gym-white); color: var(--gym-carbon); transform: translateY(-160%); }
 .skip-link:focus { transform: none; }
 
 .eyebrow { font-size: .74rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--gym-muted); }
@@ -67,6 +67,8 @@ ol, ul { list-style: none; margin: 0; padding: 0; }
 .header-actions { display: flex; align-items: center; gap: .9rem; }
 .header-join { display: none; }
 .menu-toggle { display: inline-grid; place-items: center; width: 44px; height: 44px; color: var(--gym-white); }
+.language-toggle { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; padding-inline: .6rem; font-size: .74rem; font-weight: 700; letter-spacing: .12em; color: var(--gym-white); border: 1px solid rgb(255 255 255 / 35%); }
+.language-toggle:hover { border-color: var(--gym-red); }
 
 .opening-status { display: inline-flex; align-items: center; gap: .55rem; font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
 .status-dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--gym-muted); }
@@ -302,3 +304,35 @@ dialog::backdrop { background: rgb(5 5 7 / 82%); }
   .reveal { opacity: 1; transform: none; }
   .ticker-track { flex-wrap: wrap; width: auto; }
 }
+
+/* Arabic (right-to-left). The Arabic fonts come from theme.js (display-ar, body-ar).
+   Letter spacing is removed because it breaks joined Arabic letters. */
+[dir='rtl'] body { --gym-display: var(--gym-display-ar); --gym-body: var(--gym-body-ar); }
+[dir='rtl'] body, [dir='rtl'] body * { letter-spacing: 0 !important; }
+[dir='rtl'] .hero h1 { font-size: clamp(3.2rem, 12vw, 8rem); line-height: 1.15; }
+[dir='rtl'] :is(h2, h3) { line-height: 1.35; }
+[dir='rtl'] .footer-brand { font-size: clamp(5rem, 22vw, 17rem); line-height: 1.1; }
+[dir='rtl'] .ticker-track > span > span { line-height: 1.4; }
+[dir='rtl'] .flip-rtl { transform: scaleX(-1); }
+[dir='rtl'] .button { padding: .9rem 1.5rem .9rem 1.8rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 12px 100%); }
+[dir='rtl'] .button-ghost, [dir='rtl'] .mobile-action .button, [dir='rtl'] .inquiry-dialog .button { clip-path: none; }
+[dir='rtl'] .wordmark-mark, [dir='rtl'] .ticker i { transform: skewX(20deg); }
+@keyframes ticker-rtl { to { transform: translateX(50%); } }
+[dir='rtl'] .ticker-track { animation-name: ticker-rtl; }
+[dir='rtl'] .showcase-photo, [dir='rtl'] .process-photo { clip-path: polygon(0 0, 100% 0, 100% 100%, 40px 100%, 0 calc(100% - 40px)); }
+[dir='rtl'] .process { clip-path: polygon(0 0, 100% clamp(24px, 4vw, 64px), 100% 100%, 0 100%); }
+[dir='rtl'] .build-button::before, [dir='rtl'] .process-steps li::before { left: auto; right: 0; }
+[dir='rtl'] .button:hover svg.flip-rtl { transform: scaleX(-1) translateX(4px); }
+[dir='rtl'] .build-button:hover .build-more { transform: translateX(-4px); }
+@media (min-width: 1024px) {
+  [dir='rtl'] .site-nav a::after { left: auto; right: 0; }
+  [dir='rtl'] .showcase-list li.is-active .showcase-title { transform: translateX(-14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [dir='rtl'] .build-button:hover .build-more { transform: none; }
+  [dir='rtl'] .button:hover svg.flip-rtl { transform: scaleX(-1); }
+}
+/* Outlined text draws seams where Arabic letters join, so Arabic uses a solid, muted fill instead. */
+[dir='rtl'] .hero-line:first-child { color: rgb(255 255 255 / 55%); -webkit-text-stroke: 0; }
+[dir='rtl'] .ticker-track > span > span { color: rgb(255 255 255 / 22%); -webkit-text-stroke: 0; }
+[dir='rtl'] .footer-brand { color: #2A2D33; -webkit-text-stroke: 0; }

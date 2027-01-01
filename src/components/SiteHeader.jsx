@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Languages, Menu, X } from 'lucide-react';
+import { fill, pick } from '../utils/i18n.js';
 
 // Transparent over the hero, solid once the page scrolls or the menu opens.
-export default function SiteHeader({ gym, links, onJoin }) {
+export default function SiteHeader({ gym, links, lang, t, onJoin, onSwitchLanguage }) {
+  const name = pick(gym.name, lang);
   const [expanded, setExpanded] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const toggle = useRef(null);
@@ -40,16 +42,19 @@ export default function SiteHeader({ gym, links, onJoin }) {
   return (
     <header className={'site-header' + (scrolled || expanded ? ' is-solid' : '')} onKeyDown={onKeyDown}>
       <div className="shell header-inner">
-        <a href="#home" className="wordmark" onClick={() => setExpanded(false)} aria-label={gym.name + ' home'}>
-          {gym.logo ? <img src={gym.logo} alt={gym.name} /> : <>{gym.name}<span className="wordmark-mark" aria-hidden="true" /></>}
+        <a href="#home" className="wordmark" onClick={() => setExpanded(false)} aria-label={fill(t.homeLabel, { name })}>
+          {gym.logo ? <img src={gym.logo} alt={name} /> : <>{name}<span className="wordmark-mark" aria-hidden="true" /></>}
         </a>
-        <nav ref={navigation} id="site-navigation" className={'site-nav' + (expanded ? ' is-expanded' : '')} aria-label="Main navigation">
+        <nav ref={navigation} id="site-navigation" className={'site-nav' + (expanded ? ' is-expanded' : '')} aria-label={t.mainNav}>
           {links.map(({ id, label }) => <a href={'#' + id} key={id} onClick={() => setExpanded(false)}>{label}</a>)}
         </nav>
         <div className="header-actions">
-          <button className="button button-red header-join" type="button" onClick={() => { setExpanded(false); onJoin(); }}>Book a consultation</button>
+          <button className="button button-red header-join" type="button" onClick={() => { setExpanded(false); onJoin(); }}>{t.book}</button>
+          {onSwitchLanguage && <button className="language-toggle" type="button" lang={lang === 'ar' ? 'en' : 'ar'}
+            aria-label={t.switchLanguageLabel} onClick={onSwitchLanguage}>
+            <Languages size={16} aria-hidden="true" />{t.switchLanguage}</button>}
           <button className="menu-toggle" type="button" ref={toggle} aria-expanded={expanded} aria-controls="site-navigation"
-            aria-label={expanded ? 'Close navigation' : 'Open navigation'} onClick={() => setExpanded(!expanded)}>
+            aria-label={expanded ? t.closeMenu : t.openMenu} onClick={() => setExpanded(!expanded)}>
             {expanded ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
           </button>
         </div>
